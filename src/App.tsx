@@ -278,6 +278,11 @@ export default function App() {
 
   return (
     <div className="flex min-h-screen text-slate-800">
+      <div className="aurora-bg" aria-hidden="true">
+        <span />
+        <span />
+        <span />
+      </div>
       <Sidebar
         activeTab={activeTab}
         onSelectTab={navigateTo}
@@ -328,7 +333,9 @@ export default function App() {
         )}
 
         <main className="flex-1 p-4 sm:p-6 lg:p-8">
-          <div key={activeTab} className="mx-auto w-full max-w-[1440px]">{renderContent()}</div>
+          <div key={activeTab} data-tab={activeTab} className="page-shell mx-auto w-full max-w-[1440px]">
+            {renderContent()}
+          </div>
         </main>
 
         <footer className="border-t border-slate-200/70 bg-white/60 px-6 py-4 text-xs text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-2">

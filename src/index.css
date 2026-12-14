@@ -2,13 +2,15 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ---------- Brand theme (same for Professor and Student) ----------
-   Light & fresh: vivid violet-blue with warm amber, pastel surfaces. */
+/* ---------- Brand theme: "Aurora" ----------
+   Vivid violet primary, fuchsia + amber + teal accents, soft pastel surfaces. */
 :root {
-  --b-50: 241 244 255; --b-100: 227 232 255; --b-200: 201 211 255; --b-300: 160 176 255;
-  --b-400: 122 140 250; --b-500: 92 108 242; --b-600: 70 84 226; --b-700: 56 66 190;
-  --b-800: 49 56 150; --b-900: 44 49 118; --b-950: 27 30 74;
-  --a-400: 251 191 36; --a-500: 245 158 11; --a-600: 180 105 9;
+  --b-50: 245 243 255; --b-100: 237 233 254; --b-200: 221 214 254; --b-300: 196 181 253;
+  --b-400: 167 139 250; --b-500: 139 92 246; --b-600: 124 58 237; --b-700: 109 40 217;
+  --b-800: 91 33 182; --b-900: 76 29 149; --b-950: 46 16 101;
+  --a-400: 251 191 36; --a-500: 245 158 11; --a-600: 180 83 9;
+  --banner-from: #f3f0ff; --banner-to: #ffffff; --banner-art: none;
+  --banner-art: none;
 }
 
 .sidebar-surface {
@@ -22,7 +24,7 @@
 
   body {
     font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background-color: #f6f8fd;
+    background-color: #f8f7fe;
     background-image:
       radial-gradient(1100px 420px at 85% -120px, rgb(var(--b-500) / 0.08), transparent 70%),
       radial-gradient(900px 380px at -10% -100px, rgb(var(--a-500) / 0.06), transparent 70%);
@@ -44,7 +46,7 @@
 
   /* Consistent, accessible keyboard focus everywhere */
   :focus-visible {
-    outline: 2px solid rgb(var(--b-500));
+    outline: 2px solid rgb(var(--b-400) / 0.7);
     outline-offset: 2px;
     border-radius: 8px;
   }
@@ -109,9 +111,8 @@
 
 .hero-surface {
   background:
-    radial-gradient(520px 240px at 100% 0%, rgb(251 191 36 / 0.28), transparent 70%),
-    radial-gradient(520px 260px at 0% 100%, rgb(244 114 182 / 0.18), transparent 70%),
-    linear-gradient(135deg, #eef2ff 0%, #e6ecff 45%, #f3e8ff 100%);
+    radial-gradient(520px 280px at 100% 0%, rgb(139 92 246 / 0.14), transparent 70%),
+    linear-gradient(120deg, #f5f3ff 0%, #faf9ff 55%, #ffffff 100%);
 }
 
 .grid-pattern {
@@ -256,4 +257,225 @@
 
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(148, 163, 184, 0.6);
+}
+
+
+/* ================= Aurora additions ================= */
+
+/* Animated colour blobs behind the whole app */
+.aurora-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.aurora-bg span {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(70px);
+  opacity: 0.45;
+  animation: drift 22s ease-in-out infinite alternate;
+}
+.aurora-bg span:nth-child(1) { width: 520px; height: 520px; background: #ddd6fe; top: -160px; right: -120px; }
+.aurora-bg span:nth-child(2) { width: 420px; height: 420px; background: #fbcfe8; bottom: -160px; left: 18%; animation-delay: -7s; }
+.aurora-bg span:nth-child(3) { width: 360px; height: 360px; background: #a7f3d0; top: 30%; right: 25%; opacity: 0.25; animation-delay: -13s; }
+
+@keyframes drift {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(-60px, 40px) scale(1.12); }
+}
+
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes floatTilt {
+  0%, 100% { transform: translateY(0) rotate(-6deg); }
+  50% { transform: translateY(-8px) rotate(6deg); }
+}
+@keyframes shine {
+  0% { transform: translateX(-120%) skewX(-20deg); }
+  60%, 100% { transform: translateX(220%) skewX(-20deg); }
+}
+@keyframes wave {
+  0%, 60%, 100% { transform: rotate(0); }
+  10%, 30% { transform: rotate(14deg); }
+  20% { transform: rotate(-8deg); }
+}
+
+.animate-float { animation: floatY 5s ease-in-out infinite; }
+.animate-float-tilt { animation: floatTilt 6s ease-in-out infinite; }
+.animate-wave { display: inline-block; transform-origin: 70% 70%; animation: wave 2.6s ease-in-out infinite; }
+
+/* Primary buttons: violet -> fuchsia gradient with a light sweep */
+main .bg-blue-600:not(.rounded-full) {
+  background-image: linear-gradient(180deg, rgb(var(--b-600)) 0%, rgb(var(--b-700)) 100%);
+  box-shadow: 0 4px 12px -4px rgb(124 58 237 / 0.45);
+}
+main .bg-blue-600:not(.rounded-full):hover {
+  filter: brightness(1.06);
+}
+
+/* Cards */
+main .rounded-2xl.bg-white.border,
+main .rounded-2xl.border.bg-white {
+  border-color: #ebe7f8;
+  transition: box-shadow 220ms ease, transform 220ms ease, border-color 220ms ease;
+}
+main .rounded-2xl.bg-white.border:hover,
+main .rounded-2xl.border.bg-white:hover {
+  border-color: #ddd6fe;
+  box-shadow: 0 1px 3px rgb(15 23 42 / 0.04), 0 18px 40px -22px rgb(124 58 237 / 0.35);
+}
+
+/* KPI stat cards: white, clean; colour lives only in the icon tile */
+.kpi-card {
+  position: relative;
+  border-radius: 1.25rem;
+  padding: 1.1rem 1.2rem;
+  background: #fff;
+  border: 1px solid #ebe7f8;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 10px 28px -20px rgb(15 23 42 / 0.18);
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 220ms ease, border-color 220ms ease;
+}
+.kpi-card:hover {
+  transform: translateY(-2px);
+  border-color: #ddd6fe;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 18px 36px -22px rgb(124 58 237 / 0.35);
+}
+.kpi-card .kpi-icon { background: var(--kpi-bg); color: var(--kpi-fg); }
+.kpi-amber  { --kpi-bg: #fef3c7; --kpi-fg: #b45309; }
+.kpi-rose   { --kpi-bg: #ffe4e6; --kpi-fg: #be123c; }
+.kpi-teal   { --kpi-bg: #ccfbf1; --kpi-fg: #0f766e; }
+.kpi-violet { --kpi-bg: #ede9fe; --kpi-fg: #6d28d9; }
+
+/* Tables: tinted header, soft zebra, colourful hover */
+main table thead tr {
+  background: #f6f5fb;
+  border-bottom: 0 !important;
+}
+main table thead th {
+  padding-top: 0.7rem !important;
+  padding-bottom: 0.7rem !important;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #64748b;
+}
+main table thead th:first-child { border-radius: 12px 0 0 12px; padding-left: 0.9rem !important; }
+main table thead th:last-child { border-radius: 0 12px 12px 0; padding-right: 0.9rem !important; }
+main table tbody td:first-child { padding-left: 0.9rem; }
+main table tbody td:last-child { padding-right: 0.9rem; }
+main table tbody tr { transition: background-color 150ms ease; }
+main table tbody tr:nth-child(even) { background-color: rgb(248 250 252 / 0.7); }
+main table tbody tr:hover { background-color: #f5f3ff; }
+
+/* Status pills inside tables get a dot */
+main table .bg-emerald-50,
+main table .bg-emerald-100 {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+main table .bg-emerald-50::before,
+main table .bg-emerald-100::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: #10b981;
+  box-shadow: 0 0 0 3px rgb(16 185 129 / 0.18);
+}
+
+/* ---------- Illustrated page banners (inner pages) ---------- */
+.page-shell[data-tab='live-classes']    { --banner-art: url('/illustrations/live.svg'); }
+.page-shell[data-tab='video-lectures']  { --banner-art: url('/illustrations/video.svg'); }
+.page-shell[data-tab='study-materials'] { --banner-art: url('/illustrations/materials.svg'); }
+.page-shell[data-tab='students']        { --banner-art: url('/illustrations/students.svg'); }
+.page-shell[data-tab='notifications']   { --banner-art: url('/illustrations/notifications.svg'); }
+.page-shell[data-tab='profile']         { --banner-art: url('/illustrations/profile.svg'); }
+.page-shell[data-tab='users-roles']     { --banner-art: url('/illustrations/users.svg'); }
+.page-shell[data-tab='settings']        { --banner-art: url('/illustrations/settings.svg'); }
+.page-shell[data-tab='backup-restore']  { --banner-art: url('/illustrations/backup.svg'); }
+
+.page-shell:not([data-tab='dashboard']) > div {
+  max-width: none !important;
+}
+/* Narrow form pages keep readable form width below the full-width banner */
+.page-shell > div.max-w-2xl > :not(:first-child) { max-width: 42rem; }
+.page-shell > div.max-w-3xl > :not(:first-child) { max-width: 48rem; }
+
+.page-shell:not([data-tab='dashboard']) > div > :first-child:has(h1) {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  padding: 1.6rem 1.6rem;
+  min-height: 132px;
+  align-items: center;
+  background:
+    radial-gradient(420px 220px at 100% 0%, rgb(139 92 246 / 0.12), transparent 70%),
+    linear-gradient(120deg, var(--banner-from) 0%, var(--banner-to) 100%);
+  border: 1px solid #ebe7f8;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 18px 40px -28px rgb(124 58 237 / 0.45);
+  animation: fadeSlideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.page-shell:not([data-tab='dashboard']) > div > :first-child:has(h1)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgb(124 58 237 / 0.12) 1.2px, transparent 1.3px);
+  background-size: 18px 18px;
+  pointer-events: none;
+}
+.page-shell:not([data-tab='dashboard']) > div > :first-child:has(h1) > * { position: relative; z-index: 1; }
+.page-shell:not([data-tab='dashboard']) > div > :first-child:has(h1) h1 {
+  font-size: 1.5rem;
+  line-height: 1.2;
+  font-weight: 800;
+  color: #1e1b4b;
+}
+.page-shell:not([data-tab='dashboard']) > div > :first-child:has(h1) h1 svg {
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0.5rem;
+  border-radius: 0.75rem;
+  background: #fff;
+  color: #6d28d9;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.06), 0 0 0 1px #ede9fe;
+}
+.page-shell:not([data-tab='dashboard']) > div > :first-child:has(h1) p {
+  margin-top: 0.35rem;
+  font-size: 0.875rem;
+  color: #475569;
+  max-width: 46rem;
+}
+
+@media (min-width: 1024px) {
+  .page-shell:not([data-tab='dashboard']) > div > :first-child:has(h1) {
+    padding-right: 13.5rem;
+  }
+  .page-shell:not([data-tab='dashboard']) > div > :first-child:has(h1)::after {
+    content: '';
+    position: absolute;
+    right: 1.25rem;
+    top: 50%;
+    width: 180px;
+    height: 144px;
+    margin-top: -72px;
+    background: var(--banner-art) center / contain no-repeat;
+    animation: floatY 6s ease-in-out infinite;
+    pointer-events: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-bg span,
+  .animate-float,
+  .animate-float-tilt,
+  .animate-wave,
+  .page-shell > div > :first-child::after {
+    animation: none !important;
+  }
 }

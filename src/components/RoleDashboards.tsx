@@ -38,40 +38,55 @@ export function StudentDashboardView({
 
   return (
     <div className="space-y-6 animate-view">
-      {/* Clean Hero Banner */}
-      <div className="rounded-2xl bg-gradient-to-r from-blue-600 via-blue-700 to-indigo-700 p-6 text-white shadow-sm animate-card">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h1 className="text-xl sm:text-2xl font-bold">
-              Welcome back, {store.activeUserName || 'Aarav Mehta'}!
-            </h1>
-            <p className="mt-1 text-xs sm:text-sm text-blue-100">
-              Watch uploaded video lectures, read PDF notes, and view reference documents anytime.
-            </p>
+      {/* Hero Banner */}
+      <section className="hero-surface relative overflow-hidden rounded-3xl p-6 shadow-card ring-1 ring-violet-100 sm:p-8 animate-card">
+        <div className="relative grid items-center gap-6 lg:grid-cols-[1fr_auto]">
+          <div className="max-w-xl space-y-4">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/80 px-3 py-1 text-xs font-semibold text-violet-700 shadow-xs ring-1 ring-violet-100">
+              🎓 Student Portal
+            </span>
+            <div className="space-y-2">
+              <h1 className="font-display text-2xl font-extrabold tracking-tight text-slate-900 sm:text-[2rem] sm:leading-tight">
+                Welcome back,{' '}
+                <span className="bg-gradient-to-b from-violet-600 to-violet-700 bg-clip-text text-transparent">
+                  {(store.activeUserName || 'Aarav Mehta').split(' ')[0]}
+                </span>{' '}
+                <span className="animate-wave" aria-hidden="true">👋</span>
+              </h1>
+              <p className="text-sm leading-relaxed text-slate-600 sm:text-[15px]">
+                Pick up where you left off — watch lectures, read your PDF notes and practise with real
+                documents.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2.5">
+              <button
+                type="button"
+                onClick={() => store.liveClasses[0] && onJoinZoom(store.liveClasses[0])}
+                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-b from-violet-600 to-violet-700 px-4 py-2.5 text-sm font-semibold text-white shadow-glow hover:from-violet-700 hover:to-violet-800"
+              >
+                <Video className="h-4 w-4" /> Join live class
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('video-lectures')}
+                className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-xs ring-1 ring-slate-200 hover:bg-violet-50 hover:text-violet-700"
+              >
+                <Play className="h-4 w-4" /> Recorded lectures
+              </button>
+            </div>
           </div>
-          <div className="flex flex-wrap gap-2.5">
-            <button
-              type="button"
-              onClick={() => store.liveClasses[0] && onJoinZoom(store.liveClasses[0])}
-              className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs font-bold text-blue-700 shadow-sm hover:bg-blue-50 active:scale-[0.98] transition"
-            >
-              <Video className="h-4 w-4" /> Join Live Meeting
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('video-lectures')}
-              className="inline-flex items-center gap-2 rounded-xl bg-blue-500/40 px-4 py-2.5 text-xs font-semibold text-white ring-1 ring-white/30 hover:bg-blue-500/60 active:scale-[0.98] transition"
-            >
-              Recorded Lectures
-            </button>
-          </div>
+          <img
+            src="/illustrations/dashboard-hero.svg"
+            alt=""
+            className="animate-float hidden h-[200px] w-[300px] object-contain drop-shadow-[0_18px_30px_rgba(124,58,237,0.25)] lg:block"
+          />
         </div>
-      </div>
+      </section>
 
       {/* 4 Simple KPI Cards */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <div className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs card-interactive animate-card" style={{ animationDelay: '40ms' }}>
-          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-indigo-50 text-indigo-600">
+        <div className="kpi-card kpi-violet flex items-center gap-4 animate-card" style={{ animationDelay: '40ms' }}>
+          <div className="kpi-icon relative z-[1] flex h-12 w-12 items-center justify-center rounded-2xl">
             <Play className="h-5 w-5" />
           </div>
           <div>
@@ -82,8 +97,8 @@ export function StudentDashboardView({
           </div>
         </div>
 
-        <div className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs card-interactive animate-card" style={{ animationDelay: '80ms' }}>
-          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-rose-50 text-rose-600">
+        <div className="kpi-card kpi-rose flex items-center gap-4 animate-card" style={{ animationDelay: '80ms' }}>
+          <div className="kpi-icon relative z-[1] flex h-12 w-12 items-center justify-center rounded-2xl">
             <FileText className="h-5 w-5" />
           </div>
           <div>
@@ -94,8 +109,8 @@ export function StudentDashboardView({
           </div>
         </div>
 
-        <div className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs card-interactive animate-card" style={{ animationDelay: '120ms' }}>
-          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-50 text-blue-600">
+        <div className="kpi-card kpi-teal flex items-center gap-4 animate-card" style={{ animationDelay: '120ms' }}>
+          <div className="kpi-icon relative z-[1] flex h-12 w-12 items-center justify-center rounded-2xl">
             <Receipt className="h-5 w-5" />
           </div>
           <div>
@@ -106,8 +121,8 @@ export function StudentDashboardView({
           </div>
         </div>
 
-        <div className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs card-interactive animate-card" style={{ animationDelay: '160ms' }}>
-          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-amber-50 text-amber-600">
+        <div className="kpi-card kpi-amber flex items-center gap-4 animate-card" style={{ animationDelay: '160ms' }}>
+          <div className="kpi-icon relative z-[1] flex h-12 w-12 items-center justify-center rounded-2xl">
             <Video className="h-5 w-5" />
           </div>
           <div>
