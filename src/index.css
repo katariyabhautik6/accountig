@@ -3,12 +3,111 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background-color: #f4f7fb;
+    background-color: #f3f6fc;
+    background-image:
+      radial-gradient(1100px 420px at 85% -120px, rgba(61, 98, 240, 0.07), transparent 70%),
+      radial-gradient(900px 380px at -10% -100px, rgba(232, 169, 32, 0.05), transparent 70%);
+    background-attachment: fixed;
     color: #1e293b;
+    font-feature-settings: 'cv11', 'ss01';
+    -webkit-font-smoothing: antialiased;
     -webkit-tap-highlight-color: transparent;
   }
+
+  h1, h2, h3 {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.015em;
+  }
+
+  ::selection {
+    background: rgba(61, 98, 240, 0.18);
+  }
+
+  /* Consistent, accessible keyboard focus everywhere */
+  :focus-visible {
+    outline: 2px solid #3d62f0;
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+
+  /* Polished form controls across every screen */
+  input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']),
+  select,
+  textarea {
+    transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+  }
+
+  input:not([type='checkbox']):not([type='radio']):not([type='range']):focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color: #5f85fb;
+    box-shadow: 0 0 0 4px rgba(61, 98, 240, 0.12);
+    background-color: #fff;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+
+  button {
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease,
+      box-shadow 150ms ease, transform 120ms ease;
+  }
+
+  button:not(:disabled):active {
+    transform: scale(0.98);
+  }
+
+  table {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Premium card + surface helpers (also upgrades every existing white card) */
+.rounded-2xl.bg-white.border,
+.rounded-3xl.bg-white.border {
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 10px 28px -16px rgba(15, 23, 42, 0.1);
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #5f85fb 0%, #e8a920 120%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-surface {
+  background:
+    radial-gradient(600px 220px at 100% 0%, rgba(245, 196, 81, 0.22), transparent 70%),
+    radial-gradient(520px 260px at 0% 100%, rgba(95, 133, 251, 0.35), transparent 70%),
+    linear-gradient(135deg, #0b1226 0%, #16245a 55%, #2a47d6 130%);
+}
+
+.grid-pattern {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
 }
 
 @keyframes fadeIn {

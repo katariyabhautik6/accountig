@@ -86,23 +86,9 @@ export default function Sidebar({
   mobileOpen,
   onCloseMobile,
   activeRole,
-  activeUserName,
   onOpenHelp,
 }: SidebarProps) {
   const groups = activeRole === 'Admin' ? ADMIN_MENU : STUDENT_MENU;
-
-  const safeUserName = activeUserName || activeRole || 'LP';
-  const initials = safeUserName
-    .split(' ')
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((w) => w[0]?.toUpperCase())
-    .join('') || 'LP';
-
-  const roleBadgeStyle =
-    activeRole === 'Student'
-      ? 'bg-sky-500/20 text-sky-300'
-      : 'bg-emerald-500/20 text-emerald-400';
 
   const isTabHighlighted = (itemId: NavTabId) => activeTab === itemId;
 
@@ -116,25 +102,25 @@ export default function Sidebar({
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex flex-col bg-[#131c2e] text-slate-300 transition-all duration-200 lg:static lg:translate-x-0 ${mobileOpen ? 'translate-x-0' : '-translate-x-full'
+        className={`fixed inset-y-0 left-0 z-50 flex flex-col bg-gradient-to-b from-[#0b1226] to-[#0f1a38] text-slate-300 shadow-pop lg:shadow-none transition-all duration-200 lg:sticky lg:top-0 lg:h-screen lg:self-start lg:translate-x-0 ${mobileOpen ? 'translate-x-0' : '-translate-x-full'
           } ${collapsed ? 'lg:w-[76px]' : 'w-[250px]'} shrink-0 select-none`}
       >
-        <div className="flex h-16 items-center justify-between border-b border-white/10 px-4">
+        <div className="flex h-16 items-center justify-between border-b border-white/[0.07] px-4">
           <button
             type="button"
             onClick={() => onSelectTab('dashboard')}
             className="flex items-center gap-3 text-left focus:outline-none"
           >
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 text-white shadow-md shadow-blue-900/40">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 text-white shadow-glow ring-1 ring-white/20">
               <GraduationCap className="h-5 w-5" />
             </div>
             {!collapsed && (
               <div className="leading-tight">
-                <div className="text-[15px] font-bold tracking-tight text-white">
+                <div className="font-display text-[15px] font-extrabold tracking-tight text-white">
                   Learn &amp; Practice
                 </div>
-                <div className="text-[11px] font-semibold tracking-wide text-emerald-400">
-                  ERP + LMS
+                <div className="text-[11px] font-semibold tracking-wide text-gold-400">
+                  ERP + LMS Portal
                 </div>
               </div>
             )}
@@ -150,30 +136,11 @@ export default function Sidebar({
           </button>
         </div>
 
-        {!collapsed && (
-          <div className="px-3.5 pt-3.5 pb-1">
-            <div className="flex items-center gap-3 rounded-xl bg-[#1b263b] p-2.5 ring-1 ring-white/5">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 text-xs font-bold text-white ring-2 ring-blue-400/30">
-                {initials}
-              </div>
-              <div className="min-w-0 flex-1">
-                <div className="text-[11px] text-slate-400">Welcome,</div>
-                <div className="truncate text-sm font-semibold text-white">{activeUserName}</div>
-                <span
-                  className={`mt-0.5 inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold ${roleBadgeStyle}`}
-                >
-                  {activeRole}
-                </span>
-              </div>
-            </div>
-          </div>
-        )}
-
-        <nav className="flex-1 overflow-y-auto px-3 py-3 space-y-5">
+        <nav aria-label="Main navigation" className="flex-1 overflow-y-auto px-3 py-4 space-y-6">
           {groups.map((group) => (
             <div key={group.label}>
               {!collapsed && (
-                <div className="mb-1.5 px-2.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400/80">
+                <div className="mb-2 px-2.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-500">
                   {group.label}
                 </div>
               )}
@@ -190,11 +157,14 @@ export default function Sidebar({
                           onCloseMobile();
                         }}
                         title={collapsed ? item.label : undefined}
-                        className={`group flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-[13px] font-medium transition-all duration-150 ${isActive
-                          ? 'bg-blue-600 text-white shadow-sm shadow-blue-950/50'
-                          : 'text-slate-300 hover:bg-[#1c2841] hover:text-white'
+                        className={`group relative flex w-full items-center justify-between rounded-lg px-2.5 py-2.5 text-[13px] font-medium transition-all duration-150 ${isActive
+                          ? 'bg-gradient-to-r from-blue-600 to-blue-700 text-white shadow-glow'
+                          : 'text-slate-300 hover:bg-white/[0.06] hover:text-white'
                           }`}
                       >
+                        {isActive && (
+                          <span className="absolute -left-3 top-1/2 h-5 w-1 -translate-y-1/2 rounded-r-full bg-gold-400" />
+                        )}
                         <span className="flex items-center gap-2.5 min-w-0">
                           <Icon
                             className={`h-4 w-4 shrink-0 ${isActive
@@ -221,13 +191,13 @@ export default function Sidebar({
           ))}
         </nav>
 
-        <div className="border-t border-white/10 p-3">
+        <div className="border-t border-white/[0.07] p-3">
           <button
             type="button"
             onClick={onOpenHelp}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#1b263b] px-3 py-2.5 text-xs font-medium text-slate-200 ring-1 ring-white/10 transition hover:bg-[#23324d] hover:text-white"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-white/[0.05] px-3 py-2.5 text-xs font-medium text-slate-200 ring-1 ring-white/10 transition hover:bg-white/10 hover:text-white"
           >
-            <Headphones className="h-4 w-4 text-blue-400 shrink-0" />
+            <Headphones className="h-4 w-4 text-gold-400 shrink-0" />
             {!collapsed && <span>Need Help?</span>}
           </button>
         </div>

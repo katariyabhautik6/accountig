@@ -105,51 +105,65 @@ export default function DashboardView({
 }: DashboardViewProps) {
   const storageStats = getStorageStats(envMode);
   const activeStudents = store.students.filter((s) => s.status === 'Active').length;
+  const now = new Date();
+  const hour = now.getHours();
+  const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+  const firstName = (store.activeUserName || 'Admin').split(' ')[0];
+  const todayLabel = now.toLocaleDateString('en-IN', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  });
 
   return (
     <div className="space-y-6 animate-view">
-      {/* Greeting Row */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between animate-card">
-        <div>
-          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
-            Good Morning, Admin! 👋
-          </h1>
-          <p className="text-xs sm:text-sm text-slate-500">
-            Manage study PDFs, taught notes, sample documents, and students from one clean portal
-          </p>
-        </div>
+      {/* Hero greeting */}
+      <section className="hero-surface relative overflow-hidden rounded-3xl p-6 text-white shadow-card sm:p-8 animate-card">
+        <div className="grid-pattern pointer-events-none absolute inset-0 opacity-60" />
+        <div className="relative flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-xl space-y-2">
+            <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-blue-100 ring-1 ring-white/15">
+              <Calendar className="h-3.5 w-3.5" />
+              {todayLabel}
+            </div>
+            <h1 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">
+              {greeting}, {firstName}!
+            </h1>
+            <p className="text-sm leading-relaxed text-blue-100/80">
+              Everything you need to run your institute — classes, lectures, notes and students —
+              in one place.
+            </p>
+          </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={() => onNavigate('live-classes')}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-blue-700"
-          >
-            <Video className="h-3.5 w-3.5" /> Start Online / Zoom Meeting
-          </button>
-          {isRecording ? (
+          <div className="flex flex-wrap items-center gap-2.5">
             <button
               type="button"
-              onClick={onStopQuickRecord}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-rose-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-rose-700 animate-pulse"
+              onClick={() => onNavigate('live-classes')}
+              className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-blue-800 shadow-pop hover:bg-blue-50"
             >
-              <Square className="h-3.5 w-3.5 fill-white" /> Stop &amp; Save ({elapsedFormatted})
+              <Video className="h-4 w-4" /> Start live class
             </button>
-          ) : (
-            <button
-              type="button"
-              onClick={onStartQuickRecord}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-100"
-            >
-              <Circle className="h-3.5 w-3.5 fill-rose-600 text-rose-600" /> Record Lecture
-            </button>
-          )}
-          <div className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 shadow-xs">
-            <span>17 May 2025, Sat</span>
-            <Calendar className="h-4 w-4 text-slate-400" />
+            {isRecording ? (
+              <button
+                type="button"
+                onClick={onStopQuickRecord}
+                className="inline-flex animate-pulse items-center gap-2 rounded-xl bg-rose-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-rose-700"
+              >
+                <Square className="h-4 w-4 fill-white" /> Stop &amp; save ({elapsedFormatted})
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={onStartQuickRecord}
+                className="inline-flex items-center gap-2 rounded-xl bg-white/10 px-4 py-2.5 text-sm font-semibold text-white ring-1 ring-white/25 hover:bg-white/20"
+              >
+                <Circle className="h-4 w-4 fill-rose-500 text-rose-500" /> Record lecture
+              </button>
+            )}
           </div>
         </div>
-      </div>
+      </section>
 
       {/* Row 1: 4 Animated KPI Cards */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">

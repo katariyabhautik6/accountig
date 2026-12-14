@@ -25,6 +25,7 @@ interface TopbarProps {
   onMarkAllRead: () => void;
   onSendAnnouncement: (title: string, desc: string) => void;
   onSignOut: () => void;
+  pageTitle?: string;
 }
 
 const ROLES: UserRole[] = ['Admin', 'Student'];
@@ -37,6 +38,7 @@ export default function Topbar({
   onMarkAllRead,
   onSendAnnouncement,
   onSignOut,
+  pageTitle,
 }: TopbarProps) {
   const [query, setQuery] = useState('');
   const [announcementText, setAnnouncementText] = useState('');
@@ -121,9 +123,9 @@ export default function Topbar({
     : [];
 
   return (
-    <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-slate-200/80 bg-white/95 backdrop-blur-xs px-4 lg:px-6">
+    <header className="glass sticky top-0 z-30 flex h-16 items-center justify-between border-b border-slate-200/70 px-4 lg:px-6">
       {/* Left: Hamburger & Search */}
-      <div className="flex items-center gap-3 flex-1 max-w-xl">
+      <div className="flex items-center gap-3 flex-1 max-w-2xl">
         <button
           type="button"
           onClick={onToggleSidebar}
@@ -133,8 +135,14 @@ export default function Topbar({
           <Menu className="h-5 w-5" />
         </button>
 
+        {pageTitle && (
+          <h2 className="hidden xl:block shrink-0 pr-2 font-display text-base font-bold text-slate-900">
+            {pageTitle}
+          </h2>
+        )}
+
         <div ref={searchRef} className="relative flex-1 max-w-md">
-          <div className="flex items-center rounded-xl border border-slate-200 bg-slate-50/70 pl-3.5 pr-1 py-1 focus-within:border-blue-400 focus-within:bg-white focus-within:ring-2 focus-within:ring-blue-100 transition">
+          <div className="flex items-center rounded-xl border border-slate-200 bg-slate-100/70 pl-3.5 pr-1 py-1 focus-within:border-blue-400 focus-within:bg-white focus-within:ring-4 focus-within:ring-blue-100 transition">
             <input
               type="text"
               value={query}
@@ -143,7 +151,8 @@ export default function Topbar({
                 setQuery(e.target.value);
                 setShowSearch(true);
               }}
-              placeholder="Search PDFs, videos, students..."
+              placeholder="Search classes, PDFs, videos, students…"
+              aria-label="Search"
               className="w-full bg-transparent text-sm text-slate-700 placeholder:text-slate-400 focus:outline-none"
             />
             <button
@@ -206,7 +215,7 @@ export default function Topbar({
               type="button"
               onClick={() => onSwitchRole(role)}
               className={`rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-all ${store.activeRole === role
-                ? 'bg-blue-600 text-white shadow-xs'
+                ? 'bg-white text-blue-700 shadow-xs ring-1 ring-slate-200'
                 : 'text-slate-600 hover:text-slate-900'
                 }`}
             >
@@ -347,14 +356,14 @@ export default function Topbar({
           >
             <div className="hidden sm:block text-right leading-tight">
               <div className="text-xs font-semibold text-slate-800">
-                {store.activeRole === 'Student' ? 'Aarav Mehta' : 'Admin'}
+                {store.activeUserName || store.activeRole}
               </div>
               <div className="text-[11px] text-slate-500">
                 {store.activeRole === 'Admin' ? 'Administrator' : 'Student'}
               </div>
             </div>
-            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-blue-600 to-indigo-700 text-xs font-bold text-white ring-2 ring-blue-100">
-              {store.activeRole === 'Student' ? 'AM' : 'AD'}
+            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-blue-800 text-xs font-bold text-white ring-2 ring-white shadow-sm">
+              {(store.activeUserName || store.activeRole).split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]?.toUpperCase()).join('') || 'LP'}
             </div>
             <ChevronDown className="h-3.5 w-3.5 text-slate-400" />
           </button>

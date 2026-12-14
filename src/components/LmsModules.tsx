@@ -1,8 +1,8 @@
+import VideoThumbnail from './VideoThumbnail';
 import React, { useState } from 'react';
 import {
   Video,
   FileText,
-  Play,
   Download,
   Plus,
   CheckCircle2,
@@ -1584,15 +1584,9 @@ export function VideoLecturesView({
             <div
               key={vid.id}
               onClick={() => onSelectVideo(vid)}
-              className="cursor-pointer overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs transition hover:border-blue-300"
+              className="group cursor-pointer overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs transition hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-pop"
             >
-              <div
-                className={`relative flex h-32 items-center justify-center bg-gradient-to-br ${vid.gradient || 'from-blue-600 to-indigo-700'
-                  }`}
-              >
-                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white/90 text-slate-900 shadow-md">
-                  <Play className="h-5 w-5 fill-slate-900 ml-0.5" />
-                </span>
+              <VideoThumbnail video={vid}>
                 <span className="absolute bottom-2 right-2 rounded-md bg-black/60 px-2 py-0.5 text-[10px] font-semibold text-white">
                   {vid.duration}
                 </span>
@@ -1617,7 +1611,7 @@ export function VideoLecturesView({
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
                 )}
-              </div>
+              </VideoThumbnail>
               <div className="p-4">
                 <div className="text-[11px] font-semibold text-blue-600">
                   {vid.module} {vid.mediaKey ? '• Local Video File' : ''}

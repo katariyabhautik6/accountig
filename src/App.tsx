@@ -54,6 +54,19 @@ import type {
   VideoLecture,
 } from './types/erp';
 
+const PAGE_TITLES: Record<NavTabId, string> = {
+  dashboard: 'Dashboard',
+  'live-classes': 'Zoom & Live Meetings',
+  'video-lectures': 'Video Lectures',
+  'study-materials': 'Study Materials',
+  students: 'Students',
+  notifications: 'Notifications',
+  profile: 'My Profile',
+  'users-roles': 'Users & Roles',
+  settings: 'Settings',
+  'backup-restore': 'Backup & Restore',
+};
+
 export default function App() {
   const [envMode] = useState<EnvironmentMode>(() => loadEnvMode());
   const [store, setStore] = useState<ErpLmsStore>(() => loadStore(loadEnvMode()));
@@ -264,7 +277,7 @@ export default function App() {
   };
 
   return (
-    <div className="flex min-h-screen bg-[#f4f7fb] text-slate-800">
+    <div className="flex min-h-screen text-slate-800">
       <Sidebar
         activeTab={activeTab}
         onSelectTab={navigateTo}
@@ -295,6 +308,7 @@ export default function App() {
             }))
           }
           onSignOut={() => updateStore((prev) => ({ ...prev, isAuthenticated: false }))}
+          pageTitle={PAGE_TITLES[activeTab]}
         />
 
         {recorder.isRecording && (
@@ -313,11 +327,13 @@ export default function App() {
           </div>
         )}
 
-        <main className="flex-1 p-4 sm:p-6">{renderContent()}</main>
+        <main className="flex-1 p-4 sm:p-6 lg:p-8">
+          <div key={activeTab} className="mx-auto w-full max-w-[1440px]">{renderContent()}</div>
+        </main>
 
-        <footer className="border-t border-slate-200/70 bg-white/60 px-6 py-3 text-xs text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-2">
-          <span>&copy; 2025 Learn &amp; Practice. All Rights Reserved.</span>
-          <span>37 Years Practical Accounting Excellence • Made in India</span>
+        <footer className="border-t border-slate-200/70 bg-white/60 px-6 py-4 text-xs text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-2">
+          <span>&copy; {new Date().getFullYear()} Learn &amp; Practice. All rights reserved.</span>
+          <span>37 years of practical accounting excellence</span>
         </footer>
       </div>
 
