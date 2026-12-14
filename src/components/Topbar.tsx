@@ -362,7 +362,7 @@ export default function Topbar({
                 {store.activeRole === 'Admin' ? 'Administrator' : 'Student'}
               </div>
             </div>
-            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-violet-500 to-violet-700 text-xs font-bold text-white ring-2 ring-white shadow-sm">
+            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-600 text-xs font-bold text-white ring-2 ring-white shadow-sm">
               {(store.activeUserName || store.activeRole).split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]?.toUpperCase()).join('') || 'LP'}
             </div>
             <ChevronDown className="h-3.5 w-3.5 text-slate-400" />

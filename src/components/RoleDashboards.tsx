@@ -39,16 +39,16 @@ export function StudentDashboardView({
   return (
     <div className="space-y-6 animate-view">
       {/* Hero Banner */}
-      <section className="hero-surface relative overflow-hidden rounded-3xl p-6 shadow-card ring-1 ring-violet-100 sm:p-8 animate-card">
+      <section className="hero-surface relative overflow-hidden rounded-3xl p-6 shadow-card ring-1 ring-blue-100 sm:p-8 animate-card">
         <div className="relative grid items-center gap-6 lg:grid-cols-[1fr_auto]">
           <div className="max-w-xl space-y-4">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/80 px-3 py-1 text-xs font-semibold text-violet-700 shadow-xs ring-1 ring-violet-100">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/80 px-3 py-1 text-xs font-semibold text-blue-700 shadow-xs ring-1 ring-blue-100">
               🎓 Student Portal
             </span>
             <div className="space-y-2">
               <h1 className="font-display text-2xl font-extrabold tracking-tight text-slate-900 sm:text-[2rem] sm:leading-tight">
                 Welcome back,{' '}
-                <span className="bg-gradient-to-b from-violet-600 to-violet-700 bg-clip-text text-transparent">
+                <span className="text-blue-700">
                   {(store.activeUserName || 'Aarav Mehta').split(' ')[0]}
                 </span>{' '}
                 <span className="animate-wave" aria-hidden="true">👋</span>
@@ -62,14 +62,14 @@ export function StudentDashboardView({
               <button
                 type="button"
                 onClick={() => store.liveClasses[0] && onJoinZoom(store.liveClasses[0])}
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-b from-violet-600 to-violet-700 px-4 py-2.5 text-sm font-semibold text-white shadow-glow hover:from-violet-700 hover:to-violet-800"
+                className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-glow hover:bg-blue-700"
               >
                 <Video className="h-4 w-4" /> Join live class
               </button>
               <button
                 type="button"
                 onClick={() => onNavigate('video-lectures')}
-                className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-xs ring-1 ring-slate-200 hover:bg-violet-50 hover:text-violet-700"
+                className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-xs ring-1 ring-slate-200 hover:bg-blue-50 hover:text-blue-700"
               >
                 <Play className="h-4 w-4" /> Recorded lectures
               </button>
@@ -78,7 +78,7 @@ export function StudentDashboardView({
           <img
             src="/illustrations/dashboard-hero.svg"
             alt=""
-            className="animate-float hidden h-[200px] w-[300px] object-contain drop-shadow-[0_18px_30px_rgba(124,58,237,0.25)] lg:block"
+            className="animate-float hidden h-[200px] w-[300px] object-contain drop-shadow-[0_18px_30px_rgba(31,87,214,0.18)] lg:block"
           />
         </div>
       </section>

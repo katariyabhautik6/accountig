@@ -74,7 +74,7 @@ export default function AuthLoginView({ users, onLogin }: AuthLoginViewProps) {
         <div className="grid-pattern pointer-events-none absolute inset-0" />
 
         <div className="relative flex items-center gap-3">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-500 to-violet-700 shadow-glow">
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-600 shadow-glow">
             <GraduationCap className="h-6 w-6 text-white" />
           </div>
           <div className="leading-tight">
@@ -87,7 +87,7 @@ export default function AuthLoginView({ users, onLogin }: AuthLoginViewProps) {
           <img
             src="/illustrations/dashboard-hero.svg"
             alt=""
-            className="animate-float pointer-events-none -mb-2 h-40 w-auto drop-shadow-[0_18px_30px_rgba(124,58,237,0.25)] xl:h-48"
+            className="animate-float pointer-events-none -mb-2 h-40 w-auto drop-shadow-[0_18px_30px_rgba(31,87,214,0.18)] xl:h-48"
           />
           <div className="space-y-4">
             <span className="inline-flex items-center gap-2 rounded-full bg-white/80 px-3 py-1 text-xs font-semibold text-gold-600 ring-1 ring-amber-200">
@@ -127,7 +127,7 @@ export default function AuthLoginView({ users, onLogin }: AuthLoginViewProps) {
       <main className="flex items-center justify-center bg-white px-5 py-10 sm:px-10">
         <div className="w-full max-w-[420px] space-y-8 animate-card">
           <div className="flex items-center gap-3 lg:hidden">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-500 to-violet-700 text-white shadow-glow">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-glow">
               <GraduationCap className="h-6 w-6" />
             </div>
             <div className="leading-tight">
@@ -199,7 +199,7 @@ export default function AuthLoginView({ users, onLogin }: AuthLoginViewProps) {
 
             <button
               type="submit"
-              className="group flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-violet-600 to-violet-700 py-3 text-sm font-semibold text-white shadow-glow hover:from-violet-700 hover:to-violet-800"
+              className="group flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 py-3 text-sm font-semibold text-white shadow-glow hover:bg-blue-700"
             >
               Sign in
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />

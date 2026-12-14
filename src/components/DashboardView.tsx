@@ -121,16 +121,16 @@ export default function DashboardView({
   return (
     <div className="space-y-6 animate-view">
       {/* Hero greeting */}
-      <section className="hero-surface relative overflow-hidden rounded-3xl p-6 shadow-card ring-1 ring-violet-100 sm:p-8 animate-card">
+      <section className="hero-surface relative overflow-hidden rounded-3xl p-6 shadow-card ring-1 ring-blue-100 sm:p-8 animate-card">
         <div className="relative grid items-center gap-6 lg:grid-cols-[1fr_auto]">
           <div className="max-w-xl space-y-4">
-            <div className="inline-flex items-center gap-2 rounded-full bg-white/80 px-3 py-1 text-xs font-semibold text-violet-700 shadow-xs ring-1 ring-violet-100">
+            <div className="inline-flex items-center gap-2 rounded-full bg-white/80 px-3 py-1 text-xs font-semibold text-blue-700 shadow-xs ring-1 ring-blue-100">
               <Calendar className="h-3.5 w-3.5" />
               {todayLabel}
             </div>
             <div className="space-y-2">
               <h1 className="font-display text-2xl font-extrabold tracking-tight text-slate-900 sm:text-[2rem] sm:leading-tight">
-                {greeting}, <span className="bg-gradient-to-b from-violet-600 to-violet-700 bg-clip-text text-transparent">{firstName}</span>{' '}
+                {greeting}, <span className="text-blue-700">{firstName}</span>{' '}
                 <span className="animate-wave" aria-hidden="true">👋</span>
               </h1>
               <p className="text-sm leading-relaxed text-slate-600 sm:text-[15px]">
@@ -142,7 +142,7 @@ export default function DashboardView({
               <button
                 type="button"
                 onClick={() => onNavigate('live-classes')}
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-b from-violet-600 to-violet-700 px-4 py-2.5 text-sm font-semibold text-white shadow-glow hover:from-violet-700 hover:to-violet-800"
+                className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-glow hover:bg-blue-700"
               >
                 <Video className="h-4 w-4" /> Start live class
               </button>
@@ -170,7 +170,7 @@ export default function DashboardView({
             <img
               src="/illustrations/dashboard-hero.svg"
               alt=""
-              className="animate-float h-full w-full object-contain drop-shadow-[0_18px_30px_rgba(124,58,237,0.25)]"
+              className="animate-float h-full w-full object-contain drop-shadow-[0_18px_30px_rgba(31,87,214,0.18)]"
             />
             <span className="animate-float-tilt absolute -left-4 top-6 rounded-xl bg-white px-2.5 py-1.5 text-xs font-bold text-emerald-600 shadow-pop ring-1 ring-emerald-100">
               ✓ {activeStudents} active students
@@ -236,7 +236,7 @@ export default function DashboardView({
               <div className="mt-1 font-display text-3xl font-extrabold tracking-tight text-slate-900">
                 <AnimatedNumber value={store.videoLectures.length} />
               </div>
-              <div className="mt-1 text-[11px] font-semibold text-violet-700">Uploaded lectures</div>
+              <div className="mt-1 text-[11px] font-semibold text-blue-700">Uploaded lectures</div>
             </div>
             <div className="kpi-icon flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl">
               <Video className="h-5 w-5" />
