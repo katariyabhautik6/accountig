@@ -102,24 +102,24 @@ export default function Sidebar({
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex flex-col bg-gradient-to-b from-[#0b1226] to-[#0f1a38] text-slate-300 shadow-pop lg:shadow-none transition-all duration-200 lg:sticky lg:top-0 lg:h-screen lg:self-start lg:translate-x-0 ${mobileOpen ? 'translate-x-0' : '-translate-x-full'
+        className={`fixed inset-y-0 left-0 z-50 flex flex-col bg-white text-slate-600 border-r border-slate-200/80 shadow-pop lg:shadow-none transition-all duration-200 lg:sticky lg:top-0 lg:h-screen lg:self-start lg:translate-x-0 ${mobileOpen ? 'translate-x-0' : '-translate-x-full'
           } ${collapsed ? 'lg:w-[76px]' : 'w-[250px]'} shrink-0 select-none`}
       >
-        <div className="flex h-16 items-center justify-between border-b border-white/[0.07] px-4">
+        <div className="flex h-16 items-center justify-between border-b border-slate-200/80 px-4">
           <button
             type="button"
             onClick={() => onSelectTab('dashboard')}
             className="flex items-center gap-3 text-left focus:outline-none"
           >
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 text-white shadow-glow ring-1 ring-white/20">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 text-white shadow-glow">
               <GraduationCap className="h-5 w-5" />
             </div>
             {!collapsed && (
               <div className="leading-tight">
-                <div className="font-display text-[15px] font-extrabold tracking-tight text-white">
+                <div className="font-display text-[15px] font-extrabold tracking-tight text-slate-900">
                   Learn &amp; Practice
                 </div>
-                <div className="text-[11px] font-semibold tracking-wide text-gold-400">
+                <div className="text-[11px] font-semibold tracking-wide text-gold-600">
                   ERP + LMS Portal
                 </div>
               </div>
@@ -129,7 +129,7 @@ export default function Sidebar({
           <button
             type="button"
             onClick={onCloseMobile}
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-white/10 hover:text-white lg:hidden"
+            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 lg:hidden"
             aria-label="Close navigation"
           >
             <X className="h-5 w-5" />
@@ -140,7 +140,7 @@ export default function Sidebar({
           {groups.map((group) => (
             <div key={group.label}>
               {!collapsed && (
-                <div className="mb-2 px-2.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-500">
+                <div className="mb-2 px-2.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">
                   {group.label}
                 </div>
               )}
@@ -159,7 +159,7 @@ export default function Sidebar({
                         title={collapsed ? item.label : undefined}
                         className={`group relative flex w-full items-center justify-between rounded-lg px-2.5 py-2.5 text-[13px] font-medium transition-all duration-150 ${isActive
                           ? 'bg-gradient-to-r from-blue-600 to-blue-700 text-white shadow-glow'
-                          : 'text-slate-300 hover:bg-white/[0.06] hover:text-white'
+                          : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
                           }`}
                       >
                         {isActive && (
@@ -169,7 +169,7 @@ export default function Sidebar({
                           <Icon
                             className={`h-4 w-4 shrink-0 ${isActive
                               ? 'text-white'
-                              : 'text-slate-400 group-hover:text-slate-200'
+                              : 'text-slate-400 group-hover:text-blue-600'
                               }`}
                           />
                           {!collapsed && <span className="truncate">{item.label}</span>}
@@ -191,13 +191,13 @@ export default function Sidebar({
           ))}
         </nav>
 
-        <div className="border-t border-white/[0.07] p-3">
+        <div className="border-t border-slate-200/80 p-3">
           <button
             type="button"
             onClick={onOpenHelp}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-white/[0.05] px-3 py-2.5 text-xs font-medium text-slate-200 ring-1 ring-white/10 transition hover:bg-white/10 hover:text-white"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-50 px-3 py-2.5 text-xs font-semibold text-blue-700 ring-1 ring-blue-100 transition hover:bg-blue-100"
           >
-            <Headphones className="h-4 w-4 text-gold-400 shrink-0" />
+            <Headphones className="h-4 w-4 text-blue-600 shrink-0" />
             {!collapsed && <span>Need Help?</span>}
           </button>
         </div>

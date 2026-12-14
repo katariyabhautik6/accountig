@@ -108,7 +108,9 @@ export default function DashboardView({
   const now = new Date();
   const hour = now.getHours();
   const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
-  const firstName = (store.activeUserName || 'Admin').split(' ')[0];
+  const cleanName = (store.activeUserName || 'Admin').replace(/\s*\(.*?\)\s*/g, ' ').trim();
+  const hasTitle = /^(prof|dr|ca|mr|ms|mrs)\b/i.test(cleanName);
+  const firstName = hasTitle ? cleanName : cleanName.split(' ')[0];
   const todayLabel = now.toLocaleDateString('en-IN', {
     weekday: 'long',
     day: 'numeric',
@@ -119,18 +121,18 @@ export default function DashboardView({
   return (
     <div className="space-y-6 animate-view">
       {/* Hero greeting */}
-      <section className="hero-surface relative overflow-hidden rounded-3xl p-6 text-white shadow-card sm:p-8 animate-card">
-        <div className="grid-pattern pointer-events-none absolute inset-0 opacity-60" />
+      <section className="hero-surface relative overflow-hidden rounded-3xl p-6 text-slate-900 shadow-card ring-1 ring-blue-100 sm:p-8 animate-card">
+        <div className="grid-pattern pointer-events-none absolute inset-0 opacity-80" />
         <div className="relative flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-xl space-y-2">
-            <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-blue-100 ring-1 ring-white/15">
+            <div className="inline-flex items-center gap-2 rounded-full bg-white/80 px-3 py-1 text-xs font-medium text-blue-700 ring-1 ring-blue-100">
               <Calendar className="h-3.5 w-3.5" />
               {todayLabel}
             </div>
             <h1 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">
               {greeting}, {firstName}!
             </h1>
-            <p className="text-sm leading-relaxed text-blue-100/80">
+            <p className="text-sm leading-relaxed text-slate-600">
               Everything you need to run your institute — classes, lectures, notes and students —
               in one place.
             </p>
@@ -140,7 +142,7 @@ export default function DashboardView({
             <button
               type="button"
               onClick={() => onNavigate('live-classes')}
-              className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-blue-800 shadow-pop hover:bg-blue-50"
+              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-b from-blue-500 to-blue-700 px-4 py-2.5 text-sm font-semibold text-white shadow-glow hover:from-blue-600 hover:to-blue-800"
             >
               <Video className="h-4 w-4" /> Start live class
             </button>
@@ -156,7 +158,7 @@ export default function DashboardView({
               <button
                 type="button"
                 onClick={onStartQuickRecord}
-                className="inline-flex items-center gap-2 rounded-xl bg-white/10 px-4 py-2.5 text-sm font-semibold text-white ring-1 ring-white/25 hover:bg-white/20"
+                className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50"
               >
                 <Circle className="h-4 w-4 fill-rose-500 text-rose-500" /> Record lecture
               </button>

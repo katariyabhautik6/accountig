@@ -70,29 +70,29 @@ export default function AuthLoginView({ users, onLogin }: AuthLoginViewProps) {
   return (
     <div className="grid min-h-screen lg:grid-cols-[1.05fr_1fr]">
       {/* Brand panel */}
-      <aside className="hero-surface relative hidden overflow-hidden text-white lg:flex lg:flex-col lg:justify-between lg:p-12 xl:p-16">
+      <aside className="hero-surface relative hidden overflow-hidden text-slate-900 lg:flex lg:flex-col lg:justify-between lg:p-12 xl:p-16">
         <div className="grid-pattern pointer-events-none absolute inset-0" />
 
         <div className="relative flex items-center gap-3">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-white/20 backdrop-blur">
-            <GraduationCap className="h-6 w-6 text-gold-400" />
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-500 to-blue-700 shadow-glow">
+            <GraduationCap className="h-6 w-6 text-white" />
           </div>
           <div className="leading-tight">
             <div className="font-display text-lg font-extrabold tracking-tight">Learn &amp; Practice</div>
-            <div className="text-xs font-medium tracking-wide text-blue-200">ERP + LMS Portal</div>
+            <div className="text-xs font-semibold tracking-wide text-blue-600">ERP + LMS Portal</div>
           </div>
         </div>
 
         <div className="relative max-w-lg space-y-8">
           <div className="space-y-4">
-            <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-gold-400 ring-1 ring-white/15">
-              <span className="h-1.5 w-1.5 rounded-full bg-gold-400" />
+            <span className="inline-flex items-center gap-2 rounded-full bg-white/80 px-3 py-1 text-xs font-semibold text-gold-600 ring-1 ring-amber-200">
+              <span className="h-1.5 w-1.5 rounded-full bg-gold-500" />
               37 years of practical accounting excellence
             </span>
             <h1 className="font-display text-4xl font-extrabold leading-[1.1] tracking-tight xl:text-5xl">
               Learn accounting the way it is <span className="text-gradient">practised.</span>
             </h1>
-            <p className="text-base leading-relaxed text-blue-100/80">
+            <p className="text-base leading-relaxed text-slate-600">
               One simple portal for live classes, recorded lectures, taught notes and real sample
               documents — built for students and institutes.
             </p>
@@ -101,19 +101,19 @@ export default function AuthLoginView({ users, onLogin }: AuthLoginViewProps) {
           <ul className="space-y-4">
             {HIGHLIGHTS.map(({ icon: Icon, title, desc }) => (
               <li key={title} className="flex items-start gap-3.5">
-                <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 ring-1 ring-white/15">
-                  <Icon className="h-5 w-5 text-blue-200" />
+                <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white shadow-card ring-1 ring-blue-100">
+                  <Icon className="h-5 w-5 text-blue-600" />
                 </span>
                 <span>
                   <span className="block text-sm font-semibold">{title}</span>
-                  <span className="block text-sm text-blue-100/70">{desc}</span>
+                  <span className="block text-sm text-slate-500">{desc}</span>
                 </span>
               </li>
             ))}
           </ul>
         </div>
 
-        <p className="relative text-xs text-blue-200/70">
+        <p className="relative text-xs text-slate-400">
           &copy; {new Date().getFullYear()} Learn &amp; Practice. All rights reserved.
         </p>
       </aside>
